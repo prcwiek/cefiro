@@ -91,7 +91,7 @@ c_weibull_plot <- function(cx = NULL, signal = NULL,
         data = df_wdplot,
         ggplot2::aes(x = ws, y = p),
         color = lcolor,
-        size = lsize,
+        linewidth = lsize,
         stat = "identity"
       )
     }
@@ -178,7 +178,7 @@ c_weibull_plot <- function(cx = NULL, signal = NULL,
         data = df_wdplot,
         ggplot2::aes(x = ws, y = p),
         color = lcolor,
-        size = lsize,
+        linewidth = lsize,
         stat = "identity"
       )
     }
