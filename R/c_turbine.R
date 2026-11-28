@@ -62,14 +62,21 @@ c_turbine.default <- function(name = NULL, producer = NULL, model = NULL, power 
                       hh = NULL, cut_in = NULL, cut_out = NULL,
                       class_IEC = NULL, subclass_IEC = NULL,
                       ws = NULL, p = NULL, cp = NULL, ct = NULL, ro = NULL) {
+  
   # check if minimal set of data is provided
   if (is.null(ws) | !is.numeric(ws) | is.null(p) | !is.numeric(p)) {
-    stop("cefiro package error: incorrect wind speeds vector ws or/and power vector p!", call. = FALSE)
+    stop("cefiro package error: incorrect wind speeds vector ws or/and power vector p!",
+         call. = FALSE)
   }
   if (is.null(diameter) | !is.numeric(diameter)) {
     stop("cefiro package error: incorrect diameter value!", call. = FALSE)
   }
 
+  # check if ws and p vectors have length of 1
+  if (length(ws) == 1 | length(p) == 1) {
+    stop("cefiro package error: ws and p vectors are incorrect!", call. = FALSE)
+  }
+  
   # check if ws and p vectors has the same length
   if (length(ws) != length(p)) {
     stop("cefiro package error: ws and p vectors are not equal!", call. = FALSE)
@@ -101,6 +108,10 @@ c_turbine.default <- function(name = NULL, producer = NULL, model = NULL, power 
 
   }
 
+  # check if Ct values are provided
+  if (is.null(ct)) {
+    ct <- rep(NA, length(p))
+  }
   structure(list(name = name, producer = producer, model = model,
                  power = power, diameter = diameter,
                  class_IEC = class_IEC, subclass_IEC = subclass_IEC,
@@ -125,10 +136,10 @@ print.c_turbine <- function(x, ...) {
   cat(sprintf("Cut-out wind speed: %.2f m/s\n", x$cut_out), sep = "")
   cat("IEC Class: ", x$class_IEC, "\n")
   cat("IEC Subclass: ", x$subclass_IEC, "\n")
-  cat(sprintf("Air density: %.3f m/s\n", x$ro), sep = "")
+  cat(sprintf("Air density: %.3f kg/m3\n", x$ro), sep = "")
   cat("------------------------------\n")
   cat("Wind speed\tPower\t\tCp\tCt\n")
-  cat(sprintf("%.2f m/s\t%.2f kW\t%.3f\t%.3f\n", x$ws, x$power, x$cp, x$ct), sep = "")
+  cat(sprintf("%.2f m/s\t%.2f kW\t%.3f\t%.3f\n", x$ws, x$p, x$cp, x$ct), sep = "")
 
 }
 
@@ -140,11 +151,12 @@ plot.c_turbine <- function(x,
                            xlab = "Wind speed (m/s)",
                            ylab = "Power (kW)",
                            legend.loc = "topright", ...) {
+  
   if (!is_c_turbine(x)) {
     stop("cefiro package error: Invalid input format! Argument is not a c_turbine.", call. = FALSE)
   }
 
-  par(mar=c(6, 4, 4, 6) + 0.1)
+  par(mar=c(6, 4, 4, 3) + 0.1)
 
   plot(x$ws, x$p,
        col = col,
