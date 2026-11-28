@@ -23,11 +23,18 @@ extern void extrapolate_dir_shear_c(int *n,
                                     double *hl, double *he,
                                     double *ws_extrapolated);
 
+extern void calculate_aep_c(int *n,
+                            double *c, double *k,
+                            double *ws, double *p,
+                            double *istep,
+                            double *energy);
+
 static const R_CMethodDef cMethods[] = {
   {"calculate_shear_c", (DL_FUNC) &calculate_shear_c, 10},
   {"calculate_coverage_c", (DL_FUNC) &calculate_coverage_c, 6},
   {"signal_summary_c", (DL_FUNC) &signal_summary_c, 11},
   {"extrapolate_dir_shear_c", (DL_FUNC) &extrapolate_dir_shear_c, 7},
+  {"calculate_aep_c", (DL_FUNC) &calculate_aep_c, 7},
   {NULL, NULL, 0}
 };
 

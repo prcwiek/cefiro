@@ -35,7 +35,59 @@ contains
     res = w_low * (h/h_low)**alpha
 
   end function extrapolate_wind_speed
+  
+!**********************************************************
+!* Function for calculating probability of Weibull for    *
+!* a given wind speeds                                    *
+!**********************************************************
+  pure real(c_double) function weibull(c, k, w) result(res)
+  
+      real(c_double), intent(in)    :: c
+      real(c_double), intent(in)    :: k
+      real(c_double), intent(in)    :: w
+  
+      res = (k/c)*((w/c)**(k-1))*exp(-(w/c)**k)
+  
+  end function weibull
 
+!**********************************************************
+!* Function for calculating production for                *
+!* a given wind speeds                                    *
+!**********************************************************
+ pure real(c_double) function production(c, k, i_ws, ws, p) result(res)
+  
+    real(c_double), intent(in)    :: c, k, i_ws
+    real(c_double), intent(in)    :: ws(:)
+    real(c_double), intent(in)    :: p(:)
+  
+    integer             :: i_lower, i_upper
+  
+    real(c_double)                :: w1, w2
+  
+    ! find lower node
+    do i_lower = 1, size(ws) - 1
+        if (i_ws >= ws(i_lower) .and. i_ws < ws(i_lower + 1)) then
+            exit
+        end if
+    end do
+  
+    ! find upper node
+    do i_upper = i_lower + 1, size(ws)
+        if (i_ws < ws(i_upper) .and. i_ws >= ws(i_upper - 1)) then
+            exit
+        end if
+    end do
+  
+    ! calculate weights
+    w1 = i_ws - ws(i_lower)
+    w2 = ws(i_upper) - i_ws
+  
+    res = (p(i_lower) * w2 + p(i_upper) * w1) / (w1 + w2)
+    res = res * weibull(c, k, i_ws)
+  
+  end function production
+ 
+ 
 !**********************************************************
 !* Single signal summary                                  *
 !**********************************************************
@@ -393,14 +445,42 @@ contains
       end if
     end do
 
-  ! averaging, but not for records
-  do i=1, 16
-    shear(i) = alpha_dir(i, 1) / alpha_dir(i, 2)
-    records(i) = alpha_dir(i, 2)
-    wsl(i) = alpha_dir(i, 3) / alpha_dir(i, 2)
-    wsh(i) = alpha_dir(i, 4) / alpha_dir(i, 2)
-  end do
+    ! averaging, but not for records
+    do i=1, 16
+      shear(i) = alpha_dir(i, 1) / alpha_dir(i, 2)
+      records(i) = alpha_dir(i, 2)
+      wsl(i) = alpha_dir(i, 3) / alpha_dir(i, 2)
+      wsh(i) = alpha_dir(i, 4) / alpha_dir(i, 2)
+    end do
 
-end subroutine calculate_shear
+  end subroutine calculate_shear
 
+!**********************************************************
+!* Calculate AEP in MWh                                   *
+!**********************************************************
+  subroutine calculate_aep(n, c, k, ws, p, istep, energy) &
+  &bind(C, name = "calculate_aep_c")
+    integer(c_int), intent(in)            :: n
+    real(c_double), intent(in)            :: c
+    real(c_double), intent(in)            :: k
+    real(c_double), intent(in)            :: ws(n)
+    real(c_double), intent(in)            :: p(n)
+    real(c_double), intent(in)            :: istep
+    real(c_double), intent(in out)        :: energy
+
+    integer                               :: i, niter    
+    real(c_double)                        :: cut_in, cut_out
+    
+    ! Trapezoid integration
+    cut_in = ws(1)
+    cut_out = ws(n)
+    niter = int((cut_out - cut_in) / istep, 4)
+    energy = 0.5 * (production(c, k, cut_in, ws, p) + production(c, k, cut_out, ws, p) )
+    do i = 1, niter
+        energy = energy + production(c, k, cut_in + i * istep, ws, p)
+    end do
+    energy = energy  * istep * 8760 / 1000
+ 
+  end subroutine
+  
 end module cefiro
