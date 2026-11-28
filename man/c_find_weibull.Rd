@@ -29,7 +29,7 @@ signal is used.}
 \item{iter}{numeric, number of iterations.}
 }
 \value{
-list with the scale c factor and the shape k factor\cr
+List with the scale c factor and the shape k factor\cr
 of the Weibull distribution.
 }
 \description{

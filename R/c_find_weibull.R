@@ -12,7 +12,7 @@
 #' @param eps numeric, accuracy, the default value is 0.000001.
 #' @param iter numeric, number of iterations.
 #'
-#' @return list with the scale c factor and the shape k factor\cr
+#' @return List with the scale c factor and the shape k factor\cr
 #' of the Weibull distribution.
 #'
 #' @examples

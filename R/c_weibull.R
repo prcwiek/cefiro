@@ -10,7 +10,7 @@
 #' @param ro air density
 #' @param ... further arguments passed to or from other methods.
 #'
-#' @return Function return a list of numeric values of a probability for a given wind speed.
+#' @return Function returns a list of numeric values of a probability for a given wind speed.
 #' Additionally for the given c and k the function returns mean wind speed, median wind speed,
 #' maximum probability, wind speed for maximum probability, power density, scale factor,
 #' shape factor

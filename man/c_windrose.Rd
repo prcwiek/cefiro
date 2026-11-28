@@ -16,5 +16,5 @@ signal is used.}
 \item{col}{color}
 }
 \description{
-Plot a windrose from c_mseries object or a numeric vector.
+Plot a wind rose from c_mseries object or a numeric vector.
 }
