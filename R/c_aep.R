@@ -11,7 +11,7 @@
 #' @return Function returns an annual energy production (MWh) of a single turbine
 #' 
 #' @export
-c_aep <- function(t, c, k, istep, ...) {
+c_aep <- function(t, c, k, istep) {
   UseMethod("c_aep")
 }
 

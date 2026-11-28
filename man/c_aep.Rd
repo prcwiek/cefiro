@@ -4,7 +4,7 @@
 \alias{c_aep}
 \title{Annual Energy Production (AEP)}
 \usage{
-c_aep(t, c, k, istep, ...)
+c_aep(t, c, k, istep)
 }
 \arguments{
 \item{t}{a wind turbine object, must have a power curve defined}
