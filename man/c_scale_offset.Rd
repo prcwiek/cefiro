@@ -26,6 +26,8 @@ Scale and offset a provided signal
 }
 \examples{
 \dontrun{
+c_scale_offset(cx, "WS125", scale = 1.007, offset = 0)
+c_scale_offset(ds, "WD125", scale = 1, offset = -90)
 }
 
 }
