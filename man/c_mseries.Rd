@@ -17,6 +17,8 @@ c_mseries(
   t_h,
   p_col,
   p_h,
+  h_col,
+  h_h,
   ws_main,
   wd_main,
   name,
@@ -51,6 +53,10 @@ wind direction signals}
 \item{p_col}{character; vector with names of columns with pressure signals.}
 
 \item{p_h}{numeric; vector with heights of pressure signals.}
+
+\item{h_col}{character; vector with names of columns with humidity signals.}
+
+\item{h_h}{numeric; vector with heights of humidity signals.}
 
 \item{ws_main}{character; name of main wind speed signal. If NULL, the highest\cr
 signal will be selected.}

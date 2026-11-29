@@ -32,6 +32,8 @@
 #' @param t_h numeric; vector with heights of temperature signals.
 #' @param p_col character; vector with names of columns with pressure signals.
 #' @param p_h  numeric; vector with heights of pressure signals.
+#' @param h_col character; vector with names of columns with humidity signals.
+#' @param h_h  numeric; vector with heights of humidity signals.
 #' @param ws_main character; name of main wind speed signal. If NULL, the highest\cr
 #' signal will be selected.
 #' @param wd_main character; name of main wind direction signal. If NULL, the highest\cr
@@ -64,6 +66,7 @@ c_mseries <- function(mdata, date_col, ws_col, ws_h, ws_sd_col,
                       dir_col, dir_h, dir_sd_col,
                       t_col, t_h,
                       p_col, p_h,
+                      h_col, h_h,
                       ws_main, wd_main,
                       name, tzone, ...) {
   UseMethod("c_mseries")
@@ -77,6 +80,7 @@ c_mseries.default <- function(mdata = NULL, date_col = NULL,
                               dir_sd_col = NULL,
                               t_col = NULL, t_h = NULL,
                               p_col = NULL, p_h = NULL,
+                              h_col = NULL, h_h = NULL,
                               ws_main = NULL, wd_main = NULL,
                               name = NULL, tzone = "UTC", ...) {
 
@@ -99,7 +103,7 @@ c_mseries.default <- function(mdata = NULL, date_col = NULL,
   }
 
   # combine all signals
-  all_cols <- c(date_col, ws_col, ws_sd_col, dir_col, dir_sd_col, t_col, p_col)
+  all_cols <- c(date_col, ws_col, ws_sd_col, dir_col, dir_sd_col, t_col, p_col, h_col)
 
   # check if columns exist in an input data frame
   if (!(length(all_cols) == sum(all_cols %in% names(mdata)))) {
@@ -153,6 +157,7 @@ c_mseries.default <- function(mdata = NULL, date_col = NULL,
                  wind_sd = wind_sd,
                  temp = as.list(stats::setNames(t_h, t_col)),
                  pressure = as.list(stats::setNames(p_h, p_col)),
+                 humidity = as.list(stats::setNames(h_h, h_col)),
                  main_wind_speed = main_wind_speed, main_wind_dir = main_wind_dir,
                  name = name,
                  tzone = tzone), class = "c_mseries")
@@ -175,6 +180,8 @@ print.c_mseries <- function(x, ...) {
   cat(sprintf("Temperature signal %s at height: %.2f\n", names(x$temp), unlist(unname(x$temp))),
       sep = "")
   cat(sprintf("Pressure signal %s at height: %.2f\n", names(x$pressure), unlist(unname(x$pressure))),
+      sep = "")
+  cat(sprintf("Humidity signal %s at height: %.2f\n", names(x$humidity), unlist(unname(x$humidity))),
       sep = "")
   cat("------------------------------\n")
   cat("Main wind speed signal ", x$main_wind_speed, "\n")

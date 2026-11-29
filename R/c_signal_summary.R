@@ -47,7 +47,8 @@ c_signal_summary <- function(cx = NULL, signal = NULL,
   }
 
   # get all signals names for calculating coverage
-  signals_names <- c(names(cx$wind_speed), names(cx$wind_dir), names(cx$temp), names(cx$pressure))
+  signals_names <- c(names(cx$wind_speed), names(cx$wind_dir), 
+                     names(cx$temp), names(cx$pressure), names(cx$humidity))
 
   # get all signals names or check if selected signals exist
   if (is.null(signal)) {
@@ -77,7 +78,8 @@ c_signal_summary <- function(cx = NULL, signal = NULL,
   unique_year_month <- unique(year_month)
   n_unique_year_month <- length(unique_year_month)
 
-  dout <- tibble::tibble(year = unique(year_month),
+  dout <- tibble::tibble(signal = signal,
+                         year = unique(year_month),
                          month = unique(year_month))
 
   input_signal <- as.double(cx[, signal])

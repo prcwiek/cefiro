@@ -29,7 +29,8 @@ c_means <- function(cx = NULL, mom = FALSE, signals = NULL) {
   }
 
   # get all signals names for calculating coverage
-  signals_names <- c(names(cx$wind_speed), names(cx$wind_dir), names(cx$temp), names(cx$pressure))
+  signals_names <- c(names(cx$wind_speed), names(cx$wind_dir),
+                     names(cx$temp), names(cx$pressure), names(cx$humidity))
 
   # get all signals names or check if selected signals exist
   if (is.null(signals)) {
