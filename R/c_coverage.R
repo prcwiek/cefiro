@@ -15,11 +15,9 @@
 #'
 #' @examples
 #' \dontrun{
-#' c_coverage(cx, ws_signals = c("WS77", "WS125"))
-#' c_coverage(cx, ws_signals = c("WS77", "WS125"), numeric_months = TRUE)
-#' c_shear(cx, ws_signals = c("WS77", "WS125"), start_date = "1998-03-01", end_date = "1998-04-30")
-#' c_shear(cx, ws_signals = c("WS77", "WS125"), start_date = "1998-03-01")
-#' c_shear(cx, ws_signals = c("WS77", "WS125"), end_date = "1998-04-30")
+#' c_coverage9(cx)
+#' c_coverage(cx, signals = c("WS77", "WS125"))
+#' c_coverage(cx, signals = c("WS77", "WS125"), numeric_months = TRUE)
 #' }
 #'
 #' @export
@@ -90,7 +88,7 @@ c_coverage <- function(cx = NULL, signals = NULL,
 
     resp <- .C("calculate_coverage_c",
                n = as.integer(n), n_unique_year_month = as.integer(n_unique_year_month),
-               year = as.integer(input_year), month = as.integer(input_month),
+               month = as.integer(input_month),
                signal = as.double(input_signal),
                coverage = as.double(coverage))
 

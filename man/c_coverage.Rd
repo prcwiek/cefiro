@@ -34,11 +34,9 @@ Function presents coverage of wind measurement data.
 }
 \examples{
 \dontrun{
-c_coverage(cx, ws_signals = c("WS77", "WS125"))
-c_coverage(cx, ws_signals = c("WS77", "WS125"), numeric_months = TRUE)
-c_shear(cx, ws_signals = c("WS77", "WS125"), start_date = "1998-03-01", end_date = "1998-04-30")
-c_shear(cx, ws_signals = c("WS77", "WS125"), start_date = "1998-03-01")
-c_shear(cx, ws_signals = c("WS77", "WS125"), end_date = "1998-04-30")
+c_coverage9(cx)
+c_coverage(cx, signals = c("WS77", "WS125"))
+c_coverage(cx, signals = c("WS77", "WS125"), numeric_months = TRUE)
 }
 
 }

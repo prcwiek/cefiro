@@ -9,7 +9,8 @@ c_signal_summary(
   signal = NULL,
   start_date = NULL,
   end_date = NULL,
-  numeric_months = TRUE
+  numeric_months = TRUE,
+  daily = FALSE
 )
 }
 \arguments{
@@ -25,10 +26,21 @@ signal is used.}
 
 \item{numeric_months}{logical, if TRUE it returns months as numbers,\cr
 otherwise as months names}
+
+\item{daily}{logical, if TRUE the function returns daily summary}
 }
 \value{
 Function returns a tibble with a signal summary.
 }
 \description{
 Function presents a summary of one signal in a table.
+}
+\examples{
+\dontrun{
+c_signal_summary(cx)
+c_signal_summary(cx, numeric_months = FALSE)
+c_signal_summary(cx, numeric_months = FALSE, daily = TRUE)
+c_signal_summary(cx, signal = "WS77")
+}
+
 }
