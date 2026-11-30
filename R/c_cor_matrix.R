@@ -50,9 +50,31 @@ c_cor_matrix <- function(cx = NULL, type = "wind") {
     return("Nothing to correlate!")
   }
   
-  dout <- data.frame(cx$mdata[, signal_names], row.names = NULL) %>% 
-    tidyr::drop_na()
-  dout <- stats::cor(dout)
+  # dout <- data.frame(cx$mdata[, signal_names], row.names = NULL) %>% 
+  #   tidyr::drop_na()
+  # dout <- stats::cor(dout)
+  
+  first <- TRUE
+  df <- data.frame(cx$mdata[, signal_names], row.names = NULL)
+  #signal_names <- names(cx$wind_speed)
+  for (j in 1:length(signal_names)) {
+    dw <- data.frame(c1 = 1, row.names = signal_names[j])
+    f1 <- df[, signal_names[j]]
+    for (i in 1:length(signal_names)) {
+      f2 <- df[, signal_names[i]]
+      cor_model <- stats::lm(f1 ~ f2 )
+      r2 <- suppressWarnings(summary(cor_model)$r.square)
+      dw <- cbind(dw, r2)  
+    }
+    if (first) {
+      dout <- dw
+      first <- FALSE
+    } else {
+      dout <- rbind(dout, dw)
+    }
+  }
+  dout <- dout[,2:ncol(dout)]
+  colnames(dout) <- row.names(dout)
   
   return(dout)
 }
