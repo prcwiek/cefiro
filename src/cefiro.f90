@@ -91,12 +91,12 @@ contains
 !**********************************************************
 !* Single signal summary                                  *
 !**********************************************************
-  subroutine signal_summary(n, n_unique_year_month, year, month, signal,&
+  subroutine signal_summary(n, n_unique_year_month, month, signal,&
   all_records, valid_records, coverage, mean_values, min_values, max_values)&
   &bind(C, name = "signal_summary_c")
     integer(c_int), intent(in)                :: n
     integer(c_int), intent(in)                :: n_unique_year_month
-    integer(c_int), intent(in)                :: year(n)
+    !integer(c_int), intent(in)                :: year(n)
     integer(c_int), intent(in)                :: month(n)
     real(c_double), intent(in)                :: signal(n)
     real(c_double), intent(in out)            :: all_records(n_unique_year_month)
@@ -159,13 +159,82 @@ contains
   end subroutine signal_summary
 
 !**********************************************************
+!* Single signal daily summary                                  *
+!**********************************************************
+  subroutine signal_summary_daily(n, n_unique_year_month_day, day, signal,&
+  all_records, valid_records, coverage, mean_values, min_values, max_values)&
+  &bind(C, name = "signal_summary_daily_c")
+    integer(c_int), intent(in)                :: n
+    integer(c_int), intent(in)                :: n_unique_year_month_day
+    integer(c_int), intent(in)                :: day(n)
+    real(c_double), intent(in)                :: signal(n)
+    real(c_double), intent(in out)            :: all_records(n_unique_year_month_day)
+    real(c_double), intent(in out)            :: valid_records(n_unique_year_month_day)
+    real(c_double), intent(in out)            :: coverage(n_unique_year_month_day)
+    real(c_double), intent(in out)            :: mean_values(n_unique_year_month_day)
+    real(c_double), intent(in out)            :: min_values(n_unique_year_month_day)
+    real(c_double), intent(in out)            :: max_values(n_unique_year_month_day)
+
+    integer(c_int)                            :: i
+    integer(c_int)                            :: i_coverage
+    real(c_double)                            :: invalid_records(n_unique_year_month_day)
+
+    ! clean records tablea
+    do i=1, n_unique_year_month_day
+      !valid_records(i) = 0
+      invalid_records(i) = 0
+    end do
+
+    i_coverage = 1
+    do i=1, n-1
+      if (signal(i) /= -7777) then
+        valid_records(i_coverage) = valid_records(i_coverage) + 1
+        mean_values(i_coverage) = mean_values(i_coverage) + signal(i)
+        if (signal(i) < min_values(i_coverage)) then
+          min_values(i_coverage) = signal(i)
+        end if
+        if (signal(i) > max_values(i_coverage)) then
+          max_values(i_coverage) = signal(i)
+        end if
+      else
+        invalid_records(i_coverage) = invalid_records(i_coverage) + 1
+      end if
+
+      if (day(i) /= day(i+1)) then
+        i_coverage = i_coverage + 1
+      end if
+    end do
+
+    ! the last record
+    if (signal(n) /= -7777) then
+      valid_records(i_coverage) = valid_records(i_coverage) + 1
+      mean_values(i_coverage) = mean_values(i_coverage) + signal(n)
+      if (signal(n) < min_values(i_coverage)) then
+        min_values(i_coverage) = signal(n)
+      end if
+      if (signal(n) > max_values(i_coverage)) then
+          max_values(i_coverage) = signal(n)
+      end if
+    else
+        invalid_records(i_coverage) = invalid_records(i_coverage) + 1
+    end if
+
+    do i=1, n_unique_year_month_day
+      all_records(i) = valid_records(i) + invalid_records(i)
+      coverage(i) = valid_records(i) / all_records(i)
+      mean_values(i) = mean_values(i) / valid_records(i)
+    end do
+
+  end subroutine signal_summary_daily
+  
+!**********************************************************
 !* Calculating data coverege for singal(s)                *
 !**********************************************************
-  subroutine calculate_coverage(n, n_unique_year_month, year, month, signal, coverage)&
+  subroutine calculate_coverage(n, n_unique_year_month, month, signal, coverage)&
   &bind(C, name = "calculate_coverage_c")
     integer(c_int), intent(in)                :: n
     integer(c_int), intent(in)                :: n_unique_year_month
-    integer(c_int), intent(in)                :: year(n)
+    !integer(c_int), intent(in)                :: year(n)
     integer(c_int), intent(in)                :: month(n)
     real(c_double), intent(in)                :: signal(n)
     real(c_double), intent(in out)            :: coverage(n_unique_year_month)
