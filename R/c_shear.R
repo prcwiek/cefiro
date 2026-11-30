@@ -104,7 +104,7 @@ c_shear <- function(cx = NULL, ws_signals = NULL, ws_min = NULL,
     dplyr::filter(complete.cases(.))
 
   if (!is.null(ws_min)) {
-    shear_input <- dplyr::filter(shear_input, ws1_data >= ws_min)
+    shear_input <- dplyr::filter(shear_input, ws1_data > ws_min)
   }
 
 
